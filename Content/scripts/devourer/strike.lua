@@ -26,7 +26,7 @@ function Script:preview(battle,option,context)
     local actor=context.actor
     local enemy=battle:getUnitByPos(context.hoveredHex,true)
     if not candidate(actor,enemy,battle) or mechanism.held(actor) then return answer end
-    local rate=actor:getBonusesValue({type='BATTLE_EVENT_TRIGGER',subtype='lostfactory:devouring'})
+    local rate=actor:getBonusesValue({type='BATTLE_EVENT_TRIGGER',subtype='vcmi-lost-factory:devouring'})
     if rate<=0 then return answer end
     local from=context.approach.from
     local estimate=self:estimate(battle,actor,enemy,from,self:allowsRetaliation(battle,actor,enemy))
@@ -64,7 +64,7 @@ function Script:apply(env,battle,action)
         if mechanism.selected(actor)==id then
             -- Destination alone supplies the heading to the stock client. No
             -- second jaw sprite, strike, projectile or contact damage packet.
-            local bite=LIBRARY:getSpellByName('lostfactory:devouringBite')
+            local bite=LIBRARY:getSpellByName('vcmi-lost-factory:devouringBite')
             env:castSpell(actor,bite,ENUM.SpellMode.creatureActive,1,{{hex=enemy:getPosition()}})
         end
     end

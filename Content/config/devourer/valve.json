@@ -35,7 +35,7 @@
         "range": "0",
         "battleEffects": {
           "release": {
-            "type": "lostfactory:openValve",
+            "type": "vcmi-lost-factory:openValve",
             "ignoreImmunity": true
           }
         }
@@ -79,7 +79,7 @@
         "range": "0",
         "battleEffects": {
           "swallow": {
-            "type": "lostfactory:takeBite",
+            "type": "vcmi-lost-factory:takeBite",
             "ignoreImmunity": true
           }
         }

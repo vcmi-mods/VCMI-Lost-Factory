@@ -51,7 +51,7 @@ end
 local function arm(server,battle,holder)
     if first(holder,'ENCHANTER',E) then return end
     credit(server,battle,holder,1)
-    give(server,battle,holder,E,{type='ENCHANTER',subtype='lostfactory:reliefValve',val=1,
+    give(server,battle,holder,E,{type='ENCHANTER',subtype='vcmi-lost-factory:reliefValve',val=1,
         addInfo={cooldown=0,weight=1}})
 end
 function M.held(holder)

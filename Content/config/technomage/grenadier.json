@@ -12,7 +12,7 @@
       },
       "lfPrimer": {
         "type": "BATTLE_EVENT_TRIGGER",
-        "subtype": "lostfactory:lfPrimer",
+        "subtype": "vcmi-lost-factory:lfPrimer",
         "val": 1,
         "hidden": true
       }

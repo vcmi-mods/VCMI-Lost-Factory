@@ -3,8 +3,8 @@
     "town": {
       "creatures": {
         "modify@6": [
-          "lostfactory:technomage",
-          "lostfactory:ferrokinetic"
+          "vcmi-lost-factory:technomage",
+          "vcmi-lost-factory:ferrokinetic"
         ]
       },
       "buildings": {

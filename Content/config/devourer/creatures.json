@@ -32,7 +32,7 @@
       },
       "devouring": {
         "type": "BATTLE_EVENT_TRIGGER",
-        "subtype": "lostfactory:devouring",
+        "subtype": "vcmi-lost-factory:devouring",
         "val": 20,
         "icon": "devourer/MawBase.png",
         "description": "@devourer.status.devourer"
@@ -110,7 +110,7 @@
       },
       "devouring": {
         "type": "BATTLE_EVENT_TRIGGER",
-        "subtype": "lostfactory:devouring",
+        "subtype": "vcmi-lost-factory:devouring",
         "val": 30,
         "icon": "devourer/MawGilt.png",
         "description": "@devourer.status.copperjaw"

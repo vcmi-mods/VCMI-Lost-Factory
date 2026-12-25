@@ -4,11 +4,11 @@
 local H = require('technomage/hex')
 local T = require('technomage/tuning')
 local M = {}
-M.listener = {type='BATTLE_EVENT_TRIGGER', subtype='lostfactory:fieldObserver'}
+M.listener = {type='BATTLE_EVENT_TRIGGER', subtype='vcmi-lost-factory:fieldObserver'}
 M.origin = 'lostfactory.field.origin'
 M.approach = 'lostfactory.field.approach'
-M.base = 'lostfactory:technomage'
-M.upgrade = 'lostfactory:ferrokinetic'
+M.base = 'vcmi-lost-factory:technomage'
+M.upgrade = 'vcmi-lost-factory:ferrokinetic'
 
 function M.trace(msg)
     if T.trace then print('LF_FIELD '..msg) end

@@ -12,7 +12,7 @@
       "specialtyLarge": "technomage/tancred-specialty-large.png"
     },
     "specialty": {
-      "creature": "lostfactory:technomage"
+      "creature": "vcmi-lost-factory:technomage"
     }
   }
 }

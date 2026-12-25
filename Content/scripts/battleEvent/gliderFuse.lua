@@ -5,7 +5,7 @@ local Base = require("battleEvent/battleEvent")
 local Fuse = setmetatable({}, {__index = Base})
 Fuse.__index = Fuse
 
-local FUSES = {type = "BATTLE_EVENT_TRIGGER", subtype = "lostfactory:gliderFuse"}
+local FUSES = {type = "BATTLE_EVENT_TRIGGER", subtype = "vcmi-lost-factory:gliderFuse"}
 
 local function record(unit, cell)
     return unit:getBonuses(FUSES):filter(function(b) return b:getVal() == cell end)
@@ -16,7 +16,7 @@ local function liveMine(battle, cell)
         local tile = obstacle:getPosition()
         if tile and tile:isAvailable() and 1 + tile:getX() + 17 * tile:getY() == cell then
             local spell = obstacle:getSpell()
-            if spell and spell:getJsonKey() == "lostfactory:drilling" then return obstacle end
+            if spell and spell:getJsonKey() == "vcmi-lost-factory:drilling" then return obstacle end
         end
     end
 end
@@ -101,7 +101,7 @@ function Fuse:onDeath(server, battle, keeper)
     if #allies == 0 then return end
     server:addUnitBonus(battle, allies[1], {
         type = FUSES.type, subtype = FUSES.subtype, val = self.val, hidden = true,
-        sourceType = "CREATURE_ABILITY", sourceID = "lostfactory:sapperGlider",
+        sourceType = "CREATURE_ABILITY", sourceID = "vcmi-lost-factory:sapperGlider",
         duration = "N_TURNS", turns = turns, addInfo = {damage = self.damage}
     }, true)
 end

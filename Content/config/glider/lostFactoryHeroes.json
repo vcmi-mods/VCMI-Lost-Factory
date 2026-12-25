@@ -12,7 +12,7 @@
       "specialtyLarge": "glider/todd-specialty-large.png"
     },
     "specialty": {
-      "creature": "lostfactory:glider"
+      "creature": "vcmi-lost-factory:glider"
     }
   },
   "hota.factory:19frederick": {

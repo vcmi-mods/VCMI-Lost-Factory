@@ -3,8 +3,8 @@
     "town": {
       "creatures": {
         "modify@4": [
-          "lostfactory:glider",
-          "lostfactory:sapperGlider"
+          "vcmi-lost-factory:glider",
+          "vcmi-lost-factory:sapperGlider"
         ]
       },
       "buildings": {

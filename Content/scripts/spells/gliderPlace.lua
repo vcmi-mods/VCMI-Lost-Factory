@@ -4,7 +4,7 @@ local Base = require("spells/spellEffect")
 local Place = setmetatable({}, {__index = Base})
 Place.__index = Place
 
-local FUSES = {type = "BATTLE_EVENT_TRIGGER", subtype = "lostfactory:gliderFuse"}
+local FUSES = {type = "BATTLE_EVENT_TRIGGER", subtype = "vcmi-lost-factory:gliderFuse"}
 
 local function cancelStale(battle, server, cell)
     -- The original mine could have been triggered or dispelled this round.
@@ -50,7 +50,7 @@ function Place:apply(mechanics, server, target)
     local trigger, contactPower = "core:landMineTrigger", power
     if scale > 0 then
         level = 3
-        trigger = "lostfactory:frederickMineTrigger"
+        trigger = "vcmi-lost-factory:frederickMineTrigger"
     end
     local raw = rawDamage(level, power)
     if scale > 0 then
@@ -79,18 +79,18 @@ function Place:apply(mechanics, server, target)
     -- CAST_FRONT has already been sent and charged. Retire only our
     -- tagged animation grant. One hidden serial survives until battle end.
     local grant = unit:getBonuses({type = "CASTS"}):filter(function(b)
-        return b:getStacking() == "lostfactory:drillingAnimation"
+        return b:getStacking() == "vcmi-lost-factory:drillingAnimation"
     end)
     if grant:size() > 0 then
         local serial = grant:getBonus(1):getVal()
         local old = unit:getBonuses({type = "LOST_FACTORY_GLIDER_DRILL"}):filter(function(b)
-            return b:getStacking() == "lostfactory:drillingSerial"
+            return b:getStacking() == "vcmi-lost-factory:drillingSerial"
         end)
         server:removeUnitBonuses(battle, unit, grant)
         if old:size() > 0 then server:removeUnitBonuses(battle, unit, old) end
         server:addUnitBonus(battle, unit, {
             type = "LOST_FACTORY_GLIDER_DRILL", val = serial, hidden = true,
-            duration = "ONE_BATTLE", stacking = "lostfactory:drillingSerial",
+            duration = "ONE_BATTLE", stacking = "vcmi-lost-factory:drillingSerial",
             sourceType = "CREATURE_ABILITY", sourceID = owner
         }, true)
     end

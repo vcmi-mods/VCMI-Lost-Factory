@@ -4,7 +4,7 @@
 local Flight = setmetatable({}, {__index = Base})
 Flight.__index = Flight
 
-local MINE = "lostfactory:drilling"
+local MINE = "vcmi-lost-factory:drilling"
 local AUGER = {type = "LOST_FACTORY_GLIDER_DRILL"}
 local FLIGHT = {type = "FLYING"}
 
@@ -77,7 +77,7 @@ function Flight:apply(env, battle, action)
     local serial = unit:getBonusesValue(AUGER) + 1
     env:updateUnitBonuses(unit, {{
         type = "CASTS", val = serial, hidden = true, duration = "ONE_BATTLE",
-        stacking = "lostfactory:drillingAnimation", sourceType = "CREATURE_ABILITY",
+        stacking = "vcmi-lost-factory:drillingAnimation", sourceType = "CREATURE_ABILITY",
         sourceID = unit:getCreature():getJsonKey()
     }})
     env:castSpell(unit, spell, ENUM.SpellMode.creatureActive, 0, {{hex=front}})
